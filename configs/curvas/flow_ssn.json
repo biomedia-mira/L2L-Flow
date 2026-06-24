@@ -1,0 +1,57 @@
+{
+
+    "dataset": "curvas",
+    "data_dir": "data/curvas",
+    "exp_name": "flow_ssn",
+    "model": {
+    "name": "flow_ssn",
+         "args": {
+            "model_args": {
+                "num_classes": 4,
+                "base_std": 1.0,
+                "cond_base": true,
+                "cond_flow": false,
+                "alpha": 3,
+                "target_sigma": 0.1
+            },
+            "base_net_args": {
+                "in_channels": 1,
+                "out_channels": 4,
+                "model_channels": 16,
+                "attention_resolutions": [-1],
+                "channel_mult": [1,2,4,6],
+                "dropout": 0.1
+            },
+            "flow_net_args":{
+                "in_channels": 4,
+                "model_channels": 16,
+                "attention_resolutions": [-1],
+                "channel_mult": [1,1,1,1],
+                "out_channels": 4,
+                "dropout": 0.1
+            }
+
+        }
+    },
+    "train": {
+        "seed": 8,
+        "num_epochs": 2000,
+        "num_train_samples": 1,
+        "accumulation_steps": 4,
+        "num_eval_samples": 16,
+        "sample_batch_size": 4,
+        "train_batch_size": 1,
+        "val_batch_size": 1,
+        "lr_warmup": 200,
+        "ema_rate": 0.99,
+        "val_freq": 10,
+        "num_vis_slices": 9,
+        "eval_slice_id": 90,
+        "data_res": "high",
+        "optim": {
+            "lr": 1e-4,
+            "weight_decay": 1e-1
+        }
+    }
+
+}

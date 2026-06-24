@@ -1,0 +1,34 @@
+{
+
+    "dataset": "curvas",
+    "data_dir":"data/curvas",
+    "exp_name": "label_autoencoder",
+    "model": {
+        "name": "label_autoencoder",
+        "args": {
+            "scale": 4,
+            "class_dim": 4,
+            "dim_hid": [16, 8, 4]}
+    },
+    "train": {
+        "seed": 8,
+        "num_classes": 4,
+        "num_epochs": 2000,
+        "num_train_samples": 16,
+        "num_eval_samples": 16,
+        "sample_batch_size": 16,
+        "train_batch_size": 1,
+        "accumulation_steps": 4,
+        "val_batch_size": 1,
+        "lr_warmup": 0,
+        "ema_rate": 0.99,
+        "val_freq": 10,
+        "num_vis_slices": 9,
+        "eval_slice_id": 90,
+        "data_res": "high",
+        "optim": {
+            "lr": 1e-4,
+            "weight_decay": 1e-4
+        }
+    }
+}
